@@ -46,6 +46,7 @@ import { useResearchOutlineContinuation } from "@/hooks/useResearchOutlineContin
 import { buildChatOutline, scrollToChatTurn } from "@/lib/chat-outline";
 import { copyText } from "@/lib/clipboard";
 import { buildConversationNotebookSave } from "@/lib/conversation-notebook-save";
+import { onScreenMessages } from "@/lib/message-branches";
 import { setReadingViewport } from "@/lib/reading-turn-state";
 import { buildSessionActivity } from "@/lib/session-activity";
 import {
@@ -272,7 +273,7 @@ export function ReadingCompanion({
   const { modalMessages: chatSaveMessages, payload: chatSavePayload } =
     useMemo(
       () =>
-        buildConversationNotebookSave(state.messages, {
+        buildConversationNotebookSave(onScreenMessages(state.messages, state.selectedBranches), {
           source: "immersive_reading",
           fallbackTitle: material?.title || "Reading conversation",
           activeCapability: state.activeCapability,
@@ -284,6 +285,7 @@ export function ReadingCompanion({
         state.activeCapability,
         state.language,
         state.messages,
+        state.selectedBranches,
         state.sessionId,
       ],
     );
@@ -296,13 +298,13 @@ export function ReadingCompanion({
   const downloadMarkdown = useCallback(async () => {
     if (!state.messages.length) return;
     const { downloadChatMarkdown } = await import("@/lib/chat-export");
-    downloadChatMarkdown(state.messages, {
+    downloadChatMarkdown(onScreenMessages(state.messages, state.selectedBranches), {
       title:
         activeConversation?.title ||
         material?.title ||
         t("Reading conversation"),
     });
-  }, [activeConversation?.title, material?.title, state.messages, t]);
+  }, [activeConversation?.title, material?.title, state.messages, state.selectedBranches, t]);
 
   // Handed to the workspace's single ⋯. Only the question list stays here: it
   // is a long, scrolling list, and it belongs over the conversation it jumps

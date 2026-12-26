@@ -49,6 +49,7 @@ import { copyText } from "@/lib/clipboard";
 import { consumePendingPrompt } from "@/lib/pending-prompt";
 import { buildChatOutline, scrollToChatTurn } from "@/lib/chat-outline";
 import { buildConversationNotebookSave } from "@/lib/conversation-notebook-save";
+import { onScreenMessages } from "@/lib/message-branches";
 import {
   masterySessionRoute,
   type MasteryMode,
@@ -289,7 +290,7 @@ export function MasteryStudy({
   const { modalMessages: notebookSaveMessages, payload: notebookSavePayload } =
     useMemo(
       () =>
-        buildConversationNotebookSave(state.messages, {
+        buildConversationNotebookSave(onScreenMessages(state.messages, state.selectedBranches), {
           source: "mastery_path",
           fallbackTitle: notebookFallbackTitle,
           activeCapability: state.activeCapability,
@@ -301,6 +302,7 @@ export function MasteryStudy({
         state.activeCapability,
         state.language,
         state.messages,
+        state.selectedBranches,
         state.sessionId,
       ],
     );
