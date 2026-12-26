@@ -28,6 +28,8 @@ Use separate calendars and colors to distinguish classes, personal commitments a
 
 Toggle layers to reduce visual clutter. A scheduled instruction is different from an event: it asks the assistant to run later in its conversation. A due review still needs you to open the relevant learning activity and complete it.
 
+Scheduled instructions only run while DeepTutor is running. A one-time instruction that came due while it was closed runs about a minute after the next start. If that is more than five minutes late, the assistant is told to say so and when it was due. If DeepTutor stopped while one was already running, it is not run again: ask in its conversation for the list of scheduled tasks to find it marked `interrupted`.
+
 ## Turn an event into a task
 
 Open an event and choose **Add to Task Board** to create a To do card in the current workspace. The card takes the event's title and notes (plus its location), and its due date is the event's start day, so you can also add an event you missed. The event then shows the card it belongs to. **Unlink** removes the link but keeps the card; moving or rescheduling the event keeps the link.
