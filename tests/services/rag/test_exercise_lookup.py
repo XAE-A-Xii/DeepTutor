@@ -54,6 +54,12 @@ class ExerciseLookupTests(unittest.TestCase):
             "这道题的质量是2.5千克，怎么解",
             "题目：2.5千克的物体",
             "这道题目的答案为2.5",
+            "In this problem the answer is 2.5, why?",
+            "In this problem the final temperature was 36.6",
+            "In this problem x is 2.5",
+            "The problem states the pH is 6.5",
+            "题目中质量为2.5，怎么做",
+            "题目里x的值是3.5，怎么解",
         ]:
             self.assertEqual(requested_exercises(query)[0], [], query)
 
@@ -80,6 +86,15 @@ class ExerciseLookupTests(unittest.TestCase):
             ("找2.13度量空间", [(2, 13)]),
             ("教材2.13、2.14习题", [(2, 13), (2, 14)]),
             ("习题9.1至9.3", [(9, 1), (9, 2), (9, 3)]),
+            ("My homework problem is 3.5, how do I start?", [(3, 5)]),
+            ("The exercise I need is 3.5", [(3, 5)]),
+            ("the hardest problem was 3.5", [(3, 5)]),
+            ("The problem I can't answer is 3.5", [(3, 5)]),
+            ("The exercise on density is 3.5", [(3, 5)]),
+            ("The exercise I did this time was 4.2", [(4, 2)]),
+            ("作业是3.5和3.6这两道习题", [(3, 5), (3, 6)]),
+            ("题目是3.5", [(3, 5)]),
+            ("题号为3.5，怎么做", [(3, 5)]),
         ]:
             self.assertEqual(requested_exercises(query)[0], keys, query)
 

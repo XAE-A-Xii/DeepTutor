@@ -44,8 +44,22 @@ _NAMED = re.compile(
     r"(?:习题|练习题|思考题|(?:exercise|problem|question)s?)\s*(?:no\.?|number)?\s*[#(]?\s*$", re.I
 )
 _OTHER = re.compile(
-    r"(?:[=≈<>*×÷^]|\b(?:is|was|equals|times|version|section|figure|equation|table|example)"
-    r"|(?<!题)(?<!题目)是|为|等于)\s*$",
+    r"(?:[=≈<>*×÷^]|\b(?:equals|times|version|section|figure|equation|table|example)|等于)$",
+    re.I,
+)
+# "is" also names an exercise ("the one I need is 3.5"), so it marks a value only
+# after a quantity or a one-letter variable.
+_VALUE_IS = re.compile(
+    r"(?:\b(?:the|a|an|its|my|your|their)\s+(?:(?:initial|final|total|average|correct)\s+)?"
+    r"(?:answer|result|value|mass|weight|speed|velocity|acceleration|length|width|height"
+    r"|distance|radius|diameter|area|volume|density|temperature|pressure|force|energy"
+    r"|ratio|probability|average|angle|slope|coefficient|constant|concentration|frequency)"
+    r"|(?<![\w'])(?:pH|pi|π|[b-hj-z]))\s+(?:is|was)$",
+    re.I,
+)
+_VALUE_SHI = re.compile(
+    r"(?:答案|结果|的值|数值|质量|速度|长度|高度|距离|半径|直径|面积|体积|密度|温度|压强|概率|圆周率"
+    r"|(?<![A-Za-z])(?:pH|π|[b-hj-z]))\s*[是为]$",
     re.I,
 )
 
@@ -60,7 +74,15 @@ def _is_measurement(query: str, match: re.Match[str]) -> bool:
         return True
     if _NAMED.search(before):
         return False
-    return bool(_AMBIGUOUS.match(after) or _OTHER.search(before))
+    if _AMBIGUOUS.match(after):
+        return True
+    stem = before.rstrip()
+    if _OTHER.search(stem):
+        return True
+    # The suffix test keeps the longer pattern off most of a long list of numbers.
+    if stem.endswith(("是", "为")):
+        return bool(_VALUE_SHI.search(stem))
+    return stem.lower().endswith(("is", "was")) and bool(_VALUE_IS.search(stem))
 
 
 def _normal(text: str) -> str:
